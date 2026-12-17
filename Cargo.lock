@@ -1539,9 +1539,9 @@ checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
 name = "pmcp"
-version = "2.22.7"
+version = "2.27.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3539347ebf186da3916997bef1308c069a1e024152085c4c17cd5e884c7a627e"
+checksum = "fa03d96cd8414cfff1844ac1ff8b307bd8c30194fd13800be4ce8084edb421f3"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -1581,9 +1581,9 @@ dependencies = [
 
 [[package]]
 name = "pmcp-widget-utils"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "634bc0497b4b363d182f278e4a51cf8666a4427f9c2dd7f9dcabee53b4455b7c"
+checksum = "d315a69c9e2b00ba4be58a04ce88fff377f877e7172703cc464ab22dd310b064"
 
 [[package]]
 name = "potential_utf"
