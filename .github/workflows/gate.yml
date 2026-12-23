@@ -1,0 +1,36 @@
+name: gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gate:
+    name: gate
+    runs-on: [self-hosted, X64, ci]
+    timeout-minutes: 30
+    env:
+      CARGO_HOME: ${{ github.workspace }}/../cargo-home-gate
+      RUSTUP_TOOLCHAIN: "1.93.0"
+    steps:
+      # Red, not skipped: a skipped job would count as passed.
+      - name: Refuse a pull request from a fork
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository
+        run: exit 1
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: rustup toolchain install 1.93.0 --profile minimal --no-self-update
+      - name: Test
+        run: cargo test --locked --workspace --no-fail-fast
