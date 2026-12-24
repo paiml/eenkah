@@ -18,7 +18,7 @@ fn view1_every_view_states_its_question() {
 fn view2_every_chart_is_a_suyo_chart_with_a_data_view() {
     // charts are drawn only by suyo; each type is one suyo's typed ChartType union declares
     // (every suyo chart has the Data table view)
-    let types = include_str!("../../../../suyo/ui/src/lib/types.ts");
+    let types = include_str!("../../suyo/ui/src/lib/types.ts");
     let union = &types[types.find("export type ChartType").unwrap()..];
     let union = &union[..union.find(';').unwrap()];
     for (name, spec) in DASHBOARDS {
